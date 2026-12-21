@@ -191,7 +191,31 @@ const LOCATIONS = [
     lat: 14.582440717503138, lng: 121.12642989123758, status: "wala", verified: "2026-11-17", note: "" },
   { name: "Polytechnic University of the Philippines Santo Tomas", building: "",
     address: "Santo Tomas, Batangas",
-    lat: 14.10897826938917, lng: 121.1442596121246, status: "meron", verified: "2026-11-17", note: "" }
+    lat: 14.10897826938917, lng: 121.1442596121246, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "Our Lady of Fatima University Santa Rosa", building: "",
+    address: "Santa Rosa, Laguna",
+    lat: 14.304401355819845, lng: 121.10374924096446, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "Jollibee Calauan", building: "",
+    address: "Calauan, Laguna",
+    lat: 14.145859942386137, lng: 121.31623194096066, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "STI College Lucena", building: "",
+    address: "Lucena City, Quezon",
+    lat: 13.92999023940433, lng: 121.61307208937401, status: "wala", verified: "2026-11-17", note: "" },
+  { name: "Fitness Expert Gym San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.072030975734029, lng: 121.32656148699014, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "Shakey's Pizza Parlor Los Baños", building: "",
+    address: "Los Baños, Laguna",
+    lat: 14.176434322057958, lng: 121.25954974890121, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "Lyceum of the Philippines University Laguna", building: "",
+    address: "Calamba, Laguna",
+    lat: 14.158659521306767, lng: 121.13719951027433, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "Petron Infanta", building: "",
+    address: "Infanta, Quezon",
+    lat: 14.733009843514349, lng: 121.63998541663629, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "Central Mall Biñan", building: "",
+    address: "Biñan, Laguna",
+    lat: 14.332953904341638, lng: 121.08319711768229, status: "wala", verified: "2026-11-17", note: "" }
 ];
 
 {
