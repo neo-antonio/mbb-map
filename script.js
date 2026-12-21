@@ -53,7 +53,7 @@ const LOCATIONS = [
     lat: 14.150464250478949, lng: 121.31377180370353, status: "meron", verified: "2026-11-11", note: "" },
   { name: "McDonald's Bay-Calauan", building: "",
     address: "Bay–Calauan Highway, Laguna",
-    lat: 14.178978732506678, lng: 121.28779046452925, status: "wala", verified: "2026-11-11", note: "" },
+    lat: 14.178787925559512, lng: 121.28815083800214, status: "wala", verified: "2026-11-11", note: "" },
   { name: "Mami ni Tita Osang", building: "",
     address: "147 Canossa Lane, Lakeside Park Subdivision, San Pablo City, Laguna",
     lat: 14.077193, lng: 121.323095, status: "meron", verified: "2026-11-11", note: "" },
@@ -113,7 +113,52 @@ const LOCATIONS = [
     lat: 14.0736, lng: 121.312715, status: "meron", verified: "2026-11-12", note: "" },
   { name: "Letran Calamba", building: "",
     address: "Colegio de San Juan de Letran Calamba, Bucal, Calamba, Laguna",
-    lat: 14.188802, lng: 121.16581, status: "meron", verified: "2026-11-12", note: "" }
+    lat: 14.188802, lng: 121.16581, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "South Lakes Integrated School", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.070306560273767, lng: 121.3359665801226, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "St. Therese Montessori School", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.067205885456136, lng: 121.28852179234889, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "After Five Coffee", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.072234480467548, lng: 121.32601600141113, status: "meron", verified: "2026-11-14", note: "" },
+  { name: "STI College Calamba", building: "",
+    address: "Calamba, Laguna",
+    lat: 14.202784099673659, lng: 121.15882451266201, status: "wala", verified: "2026-11-14", note: "" },
+  { name: "STI College Batangas", building: "",
+    address: "Batangas City, Batangas",
+    lat: 13.771073413578266, lng: 121.06549821581993, status: "wala", verified: "2026-11-14", note: "" },
+  { name: "Philippine Women's University CDCEC", building: "",
+    address: "Batangas City, Batangas",
+    lat: 13.771073413578266, lng: 121.06549821581993, status: "wala", verified: "2026-11-14", note: "" },
+  { name: "De La Salle Lipa", building: "",
+    address: "Lipa City, Batangas",
+    lat: 13.94172597819369, lng: 121.14808504704556, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "STI College Fairview", building: "",
+    address: "Fairview, Quezon City",
+    lat: 14.71617669294916, lng: 121.06238761768937, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "Lyceum of the Philippines University Batangas", building: "",
+    address: "Batangas City, Batangas",
+    lat: 13.764276759914011, lng: 121.0655531335497, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "STI College Sta. Cruz", building: "",
+    address: "Santa Cruz, Laguna",
+    lat: 14.278724723765238, lng: 121.41671031583026, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "UP Los Baños", building: "",
+    address: "Los Baños, Laguna",
+    lat: 14.165353046418472, lng: 121.24075321027456, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "Calamba Doctors' College", building: "",
+    address: "Calamba, Laguna",
+    lat: 14.216360489203675, lng: 121.14273676531715, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "Laguna College of Business and Arts", building: "",
+    address: "Calamba, Laguna",
+    lat: 14.210944800366356, lng: 121.16238504705107, status: "wala", verified: "2026-11-16", note: "" },
+  { name: "SSS San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.065949336595992, lng: 121.32735473910877, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "National University Laguna", building: "",
+    address: "Calamba, Laguna",
+    lat: 14.178393520528667, lng: 121.13661283355783, status: "meron", verified: "2026-11-16", note: "" }
 ];
 
 {
@@ -155,7 +200,7 @@ function useTiles(i){
 }
 useTiles(0);
 
-const NO = '<svg class="no" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#e11d2a" stroke-width="4.5"/><line x1="8.7" y1="8.7" x2="31.3" y2="31.3" stroke="#e11d2a" stroke-width="4.5" stroke-linecap="round"/></svg>';
+const NO = '<svg class="no" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.25" fill="none" stroke="#e11d2a" stroke-width="5.5"/><line x1="7.8" y1="7.8" x2="32.2" y2="32.2" stroke="#e11d2a" stroke-width="5.5"/></svg>';
 const pinIcon = cls => L.divIcon({className:"", html:`<div class="pin ${cls}"><div class="b"><img src="${ICON}" alt="">${cls==="wala"?NO:""}</div></div>`, iconSize:[44,52], iconAnchor:[22,52], popupAnchor:[0,-48]});
 const meIcon = L.divIcon({className:"", html:'<div class="me"></div>', iconSize:[20,20], iconAnchor:[10,10]});
 
