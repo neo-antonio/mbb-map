@@ -4,6 +4,7 @@
    verified: "YYYY-MM-DD" (leave "" if not yet set)
    lat/lng: null if the map pin is not known yet (shows in the list only)
    note: optional short remark shown on the card
+   verifier: optional username of the person who checked it (shown as "Verified … by …")
    ========================================================= */
 const LOCATIONS = [
   { name: "UP School of Economics", building: "Encarnacion Hall",
@@ -389,8 +390,9 @@ const LOCATIONS = [
 {
 const WALK_KMH = 4.8;          // average walking speed
 const DETOUR = 1.3;            // straight line -> street distance factor (used when routing is unavailable)
-const ICON = "data:image/png;base64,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";
+const ICON = "data:image/png;base64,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";       // bidet sprayer, white on transparent (used as a mask so it can be recoloured)
 const PH_BOUNDS = [[4.5,116.8],[21.2,126.7]];
+document.documentElement.style.setProperty("--ico", `url("${ICON}")`);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -403,31 +405,48 @@ function haversine(a, b){
   return 2*R*Math.asin(Math.sqrt(h));
 }
 
-// --- Map (OpenStreetMap data via CARTO basemap) ---
-const map = L.map("map", {zoomControl:true}).fitBounds(PH_BOUNDS);
-// Free map tiles, no API key. If one server refuses (e.g. OSM blocks pages opened
-// as a local file), the app switches to the next one automatically.
-const OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-const TILES = [
-  {url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png", o:{maxZoom:19, attribution:OSM}},
-  {url:"https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", o:{maxZoom:19, subdomains:"abc", attribution:OSM+', Tiles style by <a href="https://www.hotosm.org/">HOT</a> hosted by <a href="https://openstreetmap.fr/">OSM France</a>'}},
-  {url:"https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", o:{maxZoom:19, subdomains:"abc", attribution:OSM+', tiles by <a href="https://openstreetmap.fr/">OSM France</a>'}},
-  {url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", o:{maxZoom:19, attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'}}
-];
-let tileIdx = 0, tileLayer = null;
-function useTiles(i){
-  if (tileLayer) map.removeLayer(tileLayer);
-  let ok = 0, bad = 0;
-  tileLayer = L.tileLayer(TILES[i].url, {...TILES[i].o, referrerPolicy:"strict-origin-when-cross-origin"})
-    .on("tileload", () => ok++)
-    .on("tileerror", () => { if (++bad >= 4 && ok === 0 && tileIdx < TILES.length-1) useTiles(++tileIdx); })
-    .addTo(map);
-}
-useTiles(0);
-
+// --- Icons ---
+const WALK = '<svg class="walk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.6" cy="3.6" r="2.3" fill="currentColor"/><path d="M12.4 7.6 9 9.3 7.8 13M12.4 7.6l-1.5 6 3.4 3.2.9 5.2M12.4 7.6l2.4 3.3 3.2 1.2M10.9 13.6 9.4 17.6 6.3 21.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ME_SVG = '<svg class="mepin" viewBox="0 0 32 42" aria-hidden="true"><path d="M16 40.5S29.5 27.6 29.5 16A13.5 13.5 0 0 0 2.5 16C2.5 27.6 16 40.5 16 40.5z" fill="#1e90ff" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="12.6" r="4.4" fill="#fff"/><path d="M8.6 24.2c1-3.9 4-6 7.4-6s6.4 2.1 7.4 6z" fill="#fff"/></svg>';
 const NO = '<svg class="no" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true"><line x1="-2" y1="-2" x2="42" y2="42" stroke="#e11d2a" stroke-width="6"/></svg>';
-const pinIcon = cls => L.divIcon({className:"", html:`<div class="pin ${cls}"><div class="b"><img src="${ICON}" alt="">${cls==="wala"?NO:""}</div></div>`, iconSize:[44,52], iconAnchor:[22,52], popupAnchor:[0,-48]});
-const meIcon = L.divIcon({className:"", html:'<div class="me"></div>', iconSize:[20,20], iconAnchor:[10,10]});
+const pinIcon = cls => L.divIcon({className:"", html:`<div class="pin ${cls}"><div class="b"><span class="ico"></span>${cls==="wala"?NO:""}</div></div>`, iconSize:[44,52], iconAnchor:[22,52], popupAnchor:[0,-48]});
+const meIcon = L.divIcon({className:"", html:`<div class="me">${ME_SVG}<span class="pulse"></span></div>`, iconSize:[32,42], iconAnchor:[16,41], popupAnchor:[0,-38]});
+$("locate").insertAdjacentHTML("afterbegin", ME_SVG);
+
+// --- Map + switchable base maps (all free, no API key) ---
+const map = L.map("map", {zoomControl:true}).fitBounds(PH_BOUNDS);
+const OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const ESRI = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>';
+const BASEMAPS = [
+  {name:"OpenStreetMap",  url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png", o:{maxZoom:19, attribution:OSM}},
+  {name:"Humanitarian",   url:"https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", o:{maxZoom:19, subdomains:"abc", attribution:OSM+', style by <a href="https://www.hotosm.org/">HOT</a>, hosted by <a href="https://openstreetmap.fr/">OSM France</a>'}},
+  {name:"OSM France",     url:"https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", o:{maxZoom:19, subdomains:"abc", attribution:OSM+', tiles by <a href="https://openstreetmap.fr/">OSM France</a>'}},
+  {name:"CyclOSM",        url:"https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png", o:{maxZoom:19, subdomains:"abc", attribution:OSM+', style by <a href="https://www.cyclosm.org/">CyclOSM</a>'}},
+  {name:"Topographic",    url:"https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", o:{maxZoom:17, subdomains:"abc", attribution:OSM+', <a href="https://opentopomap.org/">OpenTopoMap</a> (CC-BY-SA)'}},
+  {name:"Esri Streets",   url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", o:{maxZoom:19, attribution:ESRI+' &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'}},
+  {name:"Satellite",      url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", o:{maxZoom:19, attribution:ESRI+' &mdash; Esri, Maxar, Earthstar Geographics'}}
+];
+const layers = BASEMAPS.map(b => L.tileLayer(b.url, {...b.o, referrerPolicy:"strict-origin-when-cross-origin"}));
+const byName = Object.fromEntries(BASEMAPS.map((b,i) => [b.name, layers[i]]));
+L.control.layers(byName, null, {position:"topright"}).addTo(map);
+
+let saved = null; try { saved = localStorage.getItem("mbb-basemap"); } catch(e) {}
+let current = Math.max(0, BASEMAPS.findIndex(b => b.name === saved));
+let userPicked = saved != null;
+// If the default map server refuses (OSM blocks pages opened as a local file), try the next one.
+layers.forEach((l,i) => {
+  let ok = 0, bad = 0;
+  l.on("tileload", () => ok++).on("tileerror", () => {
+    if (++bad >= 4 && ok === 0 && !userPicked && i === current && current < layers.length-1){
+      map.removeLayer(l); current++; layers[current].addTo(map);
+    }
+  });
+});
+layers[current].addTo(map);
+map.on("baselayerchange", e => {
+  userPicked = true; current = layers.indexOf(e.layer);
+  try { localStorage.setItem("mbb-basemap", e.name); } catch(err) {}
+});
 
 let me = null, meMarker = null, routeLine = null, selected = null, nearestId = null, picking = false;
 const routes = {};   // id -> {km, min, real}
@@ -435,17 +454,19 @@ const routes = {};   // id -> {km, min, real}
 const places = LOCATIONS.map((p,i) => ({...p, id:i, pinned: p.lat != null && p.lng != null}));
 let filter = "all";   // "all" | "meron" | "wala"
 const shown = p => filter === "all" || p.status === filter;
+const baseCls = p => p.status === "wala" ? "wala" : "";
 places.filter(p => p.pinned).forEach(p => {
-  p.marker = L.marker([p.lat,p.lng], {icon:pinIcon(p.status==="wala"?"wala":"")}).addTo(map)
+  p.marker = L.marker([p.lat,p.lng], {icon:pinIcon(baseCls(p))}).addTo(map)
     .bindPopup(() => popupHtml(p))
     .on("click", () => select(p.id, false));
 });
 const pinned = places.filter(p => p.pinned);
 if (pinned.length) map.fitBounds(L.latLngBounds(pinned.map(p=>[p.lat,p.lng])).pad(0.2), {maxZoom:16});
 
+const verText = p => esc(fmtDate(p.verified)) + (p.verifier ? ` by <b class="by">${esc(p.verifier)}</b>` : "");
 function popupHtml(p){
   const d = me ? `<br><b style="text-transform:none">${fmtKm(haversine(me,p))}</b> away` : "";
-  return `<b>${esc(p.name)}</b><br>${esc(p.building||"")}<br><span style="font-size:12px">${p.status==="wala"?"WALA":"MERON"} · ${esc(fmtDate(p.verified))}</span>${d}`;
+  return `<b>${esc(p.name)}</b><br>${esc(p.building||"")}<br><span style="font-size:12px">${p.status==="wala"?"WALA":"MERON"} · ${verText(p)}</span>${d}`;
 }
 
 function render(){
@@ -459,22 +480,23 @@ function render(){
     : `Showing <b>${rows.length}</b> location${rows.length===1?"":"s"}. Share your location to see distances.`;
   $("list").innerHTML = rows.map(p => {
     const r = routes[p.id];
-    const est = p.km!=null ? `<span class="km">${fmtKm(p.km)} away</span><span>🚶 ~${fmtMin(p.km*DETOUR/WALK_KMH*60)} walk (est.)</span>` : "";
+    const est = p.km!=null ? `<span class="km">${fmtKm(p.km)} away</span><span class="w">${WALK}~${fmtMin(p.km*DETOUR/WALK_KMH*60)} walk (est.)</span>` : "";
     const gm = `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat},${p.lng}${me?`&origin=${me.lat},${me.lng}`:""}`;
     return `<div class="card${selected===p.id?" sel":""}" data-id="${p.id}" tabindex="0">
       <div class="top"><h3>${esc(p.name)}</h3><span class="badge ${p.status==="wala"?"wala":""}">${p.status==="wala"?"WALA":"MERON"}</span></div>
       <div class="addr">${p.building?esc(p.building)+", ":""}${esc(p.address)}</div>
       <div class="meta">${est}</div>
-      <div class="ver">${esc(fmtDate(p.verified))}${p.note?` · <span class="note">${esc(p.note)}</span>`:""}</div>
-      ${r ? `<div class="route-info">Walking route: <b>${fmtKm(r.km)}</b> · <b>${fmtMin(r.min)}</b>${r.real?"":" (estimated — routing service unreachable)"}</div>` : ""}
+      <div class="ver">${verText(p)}${p.note?` · <span class="note">${esc(p.note)}</span>`:""}</div>
+      ${r ? `<div class="route-info">${WALK}<span>Walking route: <b>${fmtKm(r.km)}</b> · <b>${fmtMin(r.min)}</b>${r.real?"":" (estimated — routing service unreachable)"}</span></div>` : ""}
       ${p.pinned ? `<div class="actions">
-        <button type="button" data-route="${p.id}">Walking route</button>
+        <button type="button" data-route="${p.id}">${WALK}Walking route</button>
         <a href="${gm}" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>` : ""}
     </div>`;
   }).join("") || `<p style="padding:8px 6px;color:var(--soft)">No matches.</p>`;
 }
 
+// Selecting a pin highlights its card but never scrolls the list.
 function select(id, fly=true){
   selected = id;
   const p = places[id];
@@ -482,7 +504,6 @@ function select(id, fly=true){
   if (fly) map.flyTo([p.lat,p.lng], Math.max(map.getZoom(),17), {duration:.6});
   p.marker.openPopup();
   render();
-  document.querySelector(`.card[data-id="${id}"]`)?.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 
 function setMe(latlng, label){
@@ -531,11 +552,12 @@ async function goNearest(){
   const cands = places.filter(p => p.status !== "wala" && p.pinned);
   if (!cands.length) return hint("No bidet locations yet");
   const best = cands.reduce((a,b) => haversine(me,a) <= haversine(me,b) ? a : b);
-  if (nearestId!=null) places[nearestId].marker.setIcon(pinIcon(places[nearestId].status==="wala"?"wala":""));
+  if (nearestId!=null) places[nearestId].marker.setIcon(pinIcon(baseCls(places[nearestId])));
   nearestId = best.id; best.marker.setIcon(pinIcon("near"));
   $("q").value = "";
   if (filter === "wala") setFilter("all");
   await drawRoute(best.id);
+  $("list").scrollTop = 0;   // nearest is always the first card
 }
 
 async function drawRoute(id){
@@ -569,10 +591,29 @@ async function drawRoute(id){
   hint("");
   p.marker.openPopup();
   render();
-  document.querySelector(`.card[data-id="${id}"]`)?.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 
-// events
+// --- Submit update dialog ---
+const EMAIL = "hello@neoantonio.com";
+const TEMPLATE = "Place name: \nCoordinates: \nBidet status (Meron / Wala): \nDate checked: \nUsername (for verifier credit): \n";
+const dlg = $("submit-dlg");
+$("submit").addEventListener("click", () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+$("mailto").href = `mailto:${EMAIL}?subject=${encodeURIComponent("May Bidet Ba? map update")}&body=${encodeURIComponent(TEMPLATE)}`;
+async function copy(text, btn){
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied!"; }
+  catch(e){ btn.textContent = "Couldn't copy"; }
+  setTimeout(() => btn.textContent = old, 1600);
+}
+$("copy-email").addEventListener("click", e => copy(EMAIL, e.currentTarget));
+$("copy-tpl").addEventListener("click", e => copy(TEMPLATE, e.currentTarget));
+document.querySelectorAll(".howto [role=tab]").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".howto [role=tab]").forEach(x => x.setAttribute("aria-selected", x === t));
+  document.querySelectorAll(".howto [role=tabpanel]").forEach(p => p.hidden = p.id !== t.getAttribute("aria-controls"));
+}));
+
+// --- Events ---
 $("nearest").addEventListener("click", goNearest);
 $("locate").addEventListener("click", async () => { if (!(await getLocation())) askPick(); else map.flyTo([me.lat,me.lng], 16); });
 $("q").addEventListener("input", render);
