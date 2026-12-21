@@ -128,10 +128,10 @@ const LOCATIONS = [
     lat: 14.202784099673659, lng: 121.15882451266201, status: "wala", verified: "2026-11-14", note: "" },
   { name: "STI College Batangas", building: "",
     address: "Batangas City, Batangas",
-    lat: 13.771073413578266, lng: 121.06549821581993, status: "wala", verified: "2026-11-14", note: "" },
+    lat: 13.771073413578266, lng: 121.06472573963892, status: "wala", verified: "2026-11-14", note: "" },
   { name: "Philippine Women's University CDCEC", building: "",
-    address: "Batangas City, Batangas",
-    lat: 13.771073413578266, lng: 121.06549821581993, status: "wala", verified: "2026-11-14", note: "" },
+    address: "Calamba, Laguna",
+    lat: 14.205381497101333, lng: 121.15691276424582, status: "wala", verified: "2026-11-14", note: "" },
   { name: "De La Salle Lipa", building: "",
     address: "Lipa City, Batangas",
     lat: 13.94172597819369, lng: 121.14808504704556, status: "meron", verified: "2026-11-16", note: "" },
@@ -158,7 +158,40 @@ const LOCATIONS = [
     lat: 14.065949336595992, lng: 121.32735473910877, status: "meron", verified: "2026-11-16", note: "" },
   { name: "National University Laguna", building: "",
     address: "Calamba, Laguna",
-    lat: 14.178393520528667, lng: 121.13661283355783, status: "meron", verified: "2026-11-16", note: "" }
+    lat: 14.178393520528667, lng: 121.13661283355783, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "STI College Santa Rosa", building: "",
+    address: "Santa Rosa, Laguna",
+    lat: 14.295315715051565, lng: 121.10416796451483, status: "wala", verified: "2026-11-16", note: "" },
+  { name: "Colegio ng Lungsod ng Batangas", building: "",
+    address: "Batangas City, Batangas",
+    lat: 13.752941207086955, lng: 121.05129674199094, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "Carmel Mall Canlubang", building: "",
+    address: "Canlubang, Calamba, Laguna",
+    lat: 14.213418690285538, lng: 121.11001393355819, status: "wala", verified: "2026-11-16", note: "" },
+  { name: "Jio's Kitchenette", building: "",
+    address: "Quezon City",
+    lat: 14.788591760742596, lng: 121.0708446912424, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "Lyceum de San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.058075036608846, lng: 121.32491563116876, status: "wala", verified: "2026-11-16", note: "" },
+  { name: "Pamantasan ng Lungsod ng San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.063260031886974, lng: 121.33973376979515, status: "meron", verified: "2026-11-16", note: "" },
+  { name: "Mapúa Malayan Colleges Laguna", building: "",
+    address: "Cabuyao, Laguna",
+    lat: 14.243352770673553, lng: 121.11396664705251, status: "meron", verified: "2026-11-17", note: "" },
+  { name: "FCD Central Institute", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.066858349962445, lng: 121.32508640286848, status: "wala", verified: "2026-11-17", note: "" },
+  { name: "STI College Lipa", building: "",
+    address: "Lipa City, Batangas",
+    lat: 13.940811404467182, lng: 121.1604884586873, status: "wala", verified: "2026-11-17", note: "" },
+  { name: "STI College Ortigas-Cainta", building: "",
+    address: "Cainta, Rizal",
+    lat: 14.582440717503138, lng: 121.12642989123758, status: "wala", verified: "2026-11-17", note: "" },
+  { name: "Polytechnic University of the Philippines Santo Tomas", building: "",
+    address: "Santo Tomas, Batangas",
+    lat: 14.10897826938917, lng: 121.1442596121246, status: "meron", verified: "2026-11-17", note: "" }
 ];
 
 {
@@ -200,7 +233,7 @@ function useTiles(i){
 }
 useTiles(0);
 
-const NO = '<svg class="no" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.25" fill="none" stroke="#e11d2a" stroke-width="5.5"/><line x1="7.8" y1="7.8" x2="32.2" y2="32.2" stroke="#e11d2a" stroke-width="5.5"/></svg>';
+const NO = '<svg class="no" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true"><line x1="-2" y1="-2" x2="42" y2="42" stroke="#e11d2a" stroke-width="6"/></svg>';
 const pinIcon = cls => L.divIcon({className:"", html:`<div class="pin ${cls}"><div class="b"><img src="${ICON}" alt="">${cls==="wala"?NO:""}</div></div>`, iconSize:[44,52], iconAnchor:[22,52], popupAnchor:[0,-48]});
 const meIcon = L.divIcon({className:"", html:'<div class="me"></div>', iconSize:[20,20], iconAnchor:[10,10]});
 
