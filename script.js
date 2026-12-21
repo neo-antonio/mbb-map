@@ -56,7 +56,64 @@ const LOCATIONS = [
     lat: 14.150011, lng: 121.312886, status: "wala", verified: "2026-11-11", note: "Pin approximate" },
   { name: "Mami ni Tita Osang", building: "",
     address: "147 Canossa Lane, Lakeside Park Subdivision, San Pablo City, Laguna",
-    lat: 14.077193, lng: 121.323095, status: "meron", verified: "2026-11-11", note: "" }
+    lat: 14.077193, lng: 121.323095, status: "meron", verified: "2026-11-11", note: "" },
+  { name: "McDonald's San Pablo Plaza", building: "",
+    address: "35 Rizal Avenue, San Pablo City, Laguna",
+    lat: 14.07053, lng: 121.323781, status: "meron", verified: "2026-11-11", note: "Pin approximate — Rizal Ave branch near the plaza" },
+  { name: "Kapenings Cafe San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: null, lng: null, status: "meron", verified: "2026-11-11", note: "Map pin needed" },
+  { name: "PSA San Pablo", building: "",
+    address: "Hilario Batralo Street, San Roque, San Pablo City, Laguna",
+    lat: 14.071588, lng: 121.310354, status: "meron", verified: "2026-11-11", note: "" },
+  { name: "Laguna College San Pablo", building: "",
+    address: "Paseo de Escudero Street, San Pablo City, Laguna",
+    lat: 14.072479, lng: 121.326262, status: "wala", verified: "2026-11-11", note: "" },
+  { name: "St. Joseph School San Pablo", building: "",
+    address: "Cipriano B. Colago Avenue, San Pablo City, Laguna",
+    lat: 14.072405, lng: 121.316978, status: "meron", verified: "2026-11-11", note: "" },
+  { name: "LSPU San Pablo", building: "",
+    address: "Lt. Cosico Avenue, Del Remedio, San Pablo City, Laguna",
+    lat: 14.082915, lng: 121.313185, status: "wala", verified: "2026-11-11", note: "" },
+  { name: "Prosperity Food House (Regidor)", building: "",
+    address: "Regidor Street, San Pablo City, Laguna",
+    lat: 14.068475, lng: 121.324392, status: "meron", verified: "2026-11-11", note: "" },
+  { name: "CMDI San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: null, lng: null, status: "meron", verified: "2026-11-11", note: "Map pin needed" },
+  { name: "Canossa College San Pablo", building: "",
+    address: "Azcarate Circle, Lakeside Park Subdivision, San Pablo City, Laguna",
+    lat: 14.077058, lng: 121.322168, status: "meron", verified: "2026-11-11", note: "" },
+  { name: "STI San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: null, lng: null, status: "wala", verified: "2026-11-12", note: "Map pin needed" },
+  { name: "Kumon San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: null, lng: null, status: "meron", verified: "2026-11-12", note: "Map pin needed" },
+  { name: "Race Court San Pablo", building: "",
+    address: "San Pablo City, Laguna",
+    lat: null, lng: null, status: "meron", verified: "2026-11-12", note: "Map pin needed" },
+  { name: "San Pablo City Hall", building: "",
+    address: "Trece Martirez Street, San Pablo City, Laguna",
+    lat: 14.074558, lng: 121.324901, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "Doña Leonila Park", building: "",
+    address: "San Pablo City, Laguna",
+    lat: 14.074958, lng: 121.325503, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "Liceo de Bay", building: "",
+    address: "Rizal Avenue, San Agustin, Bay, Laguna",
+    lat: 14.180502, lng: 121.283994, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "Cleanfuel San Mateo", building: "",
+    address: "Calauan–San Pablo Road, San Mateo, San Pablo City, Laguna",
+    lat: 14.107334, lng: 121.299773, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "McDonald's Nagcarlan Road", building: "",
+    address: "San Pablo–Nagcarlan Road, San Pablo City, Laguna",
+    lat: null, lng: null, status: "meron", verified: "2026-11-12", note: "Map pin needed" },
+  { name: "Community General Hospital", building: "",
+    address: "104 Cipriano B. Colago Avenue Extension, San Pablo City, Laguna",
+    lat: 14.0736, lng: 121.312715, status: "meron", verified: "2026-11-12", note: "" },
+  { name: "Letran Calamba", building: "",
+    address: "Colegio de San Juan de Letran Calamba, Bucal, Calamba, Laguna",
+    lat: 14.188802, lng: 121.16581, status: "meron", verified: "2026-11-12", note: "" }
 ];
 
 {
@@ -98,7 +155,8 @@ function useTiles(i){
 }
 useTiles(0);
 
-const pinIcon = cls => L.divIcon({className:"", html:`<div class="pin ${cls}"><div class="b"><img src="${ICON}" alt=""></div></div>`, iconSize:[44,52], iconAnchor:[22,52], popupAnchor:[0,-48]});
+const NO = '<svg class="no" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#e11d2a" stroke-width="4.5"/><line x1="8.7" y1="8.7" x2="31.3" y2="31.3" stroke="#e11d2a" stroke-width="4.5" stroke-linecap="round"/></svg>';
+const pinIcon = cls => L.divIcon({className:"", html:`<div class="pin ${cls}"><div class="b"><img src="${ICON}" alt="">${cls==="wala"?NO:""}</div></div>`, iconSize:[44,52], iconAnchor:[22,52], popupAnchor:[0,-48]});
 const meIcon = L.divIcon({className:"", html:'<div class="me"></div>', iconSize:[20,20], iconAnchor:[10,10]});
 
 let me = null, meMarker = null, routeLine = null, selected = null, nearestId = null, picking = false;

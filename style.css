@@ -35,7 +35,7 @@ aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid rgb
 .card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .card h3{margin:0;font-size:16px;font-weight:800;line-height:1.25;text-transform:uppercase}
 .badge{font-weight:800;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--navy);color:#fff;flex:none}
-.badge.wala{background:var(--no);color:#fff}
+.badge.wala{background:#e11d2a;color:#fff}
 .card .addr{font-size:13px;color:#3d5566;margin:4px 0 8px;line-height:1.35}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .meta span{white-space:nowrap}
@@ -55,7 +55,9 @@ aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid rgb
 .pin .b{position:absolute;inset:0 0 8px 0;border-radius:50% 50% 50% 50%;background:var(--navy);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden}
 .pin .b img{width:26px}
 .pin::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);border:8px solid transparent;border-top:10px solid #fff;border-bottom:0}
-.pin.wala .b{background:#7a8a96}
+.pin.wala .b{background:#6b6b6b}
+.pin.wala .b img{filter:grayscale(1) brightness(1.6)}
+.pin .no{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
 .pin.near .b{background:var(--accent);border-color:var(--navy)}
 .me{width:20px;height:20px;border-radius:50%;background:#1e90ff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(30,144,255,.25)}
 .leaflet-popup-content-wrapper{border-radius:12px;font-family:Poppins,sans-serif}
