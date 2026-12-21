@@ -2,16 +2,61 @@
    BIDET LOCATIONS — edit this list.
    status: "meron" (has bidet) or "wala" (no bidet)
    verified: "YYYY-MM-DD" (leave "" if not yet set)
+   lat/lng: null if the map pin is not known yet (shows in the list only)
+   note: optional short remark shown on the card
    ========================================================= */
 const LOCATIONS = [
-  {
-    name: "UP School of Economics",
-    building: "Encarnacion Hall",
+  { name: "UP School of Economics", building: "Encarnacion Hall",
     address: "168 Osmeña Avenue (Guerrero corner Osmeña Streets), Diliman, Quezon City",
-    lat: 14.6566, lng: 121.0727,   // approximate — replace with exact pin
-    status: "meron",
-    verified: ""
-  }
+    lat: 14.6566, lng: 121.0727, status: "meron", verified: "", note: "Pin approximate" },
+  { name: "SM City San Pablo", building: "",
+    address: "Maharlika Highway, San Rafael, San Pablo City, Laguna",
+    lat: 14.071444, lng: 121.301876, status: "meron", verified: "2026-11-08", note: "" },
+  { name: "San Pablo Cathedral", building: "",
+    address: "Maximino Magcase Street, San Pablo City, Laguna",
+    lat: 14.069543, lng: 121.326941, status: "meron", verified: "2026-11-08", note: "" },
+  { name: "DepEd SDO San Pablo City", building: "Schools Division Office",
+    address: "Rizal Avenue, San Pablo City, Laguna",
+    lat: 14.071557, lng: 121.322925, status: "meron", verified: "2026-11-08", note: "" },
+  { name: "Oli's Selfietea and Coffee", building: "",
+    address: "San Pablo City, Laguna",
+    lat: null, lng: null, status: "meron", verified: "2026-11-08", note: "Map pin needed" },
+  { name: "Shell Highway San Pablo", building: "",
+    address: "Maharlika Highway, San Roque, San Pablo City, Laguna",
+    lat: 14.069854, lng: 121.310496, status: "meron", verified: "2026-11-08", note: "Pin approximate — several Shell stations on the highway" },
+  { name: "Ultimart Shopping Plaza", building: "",
+    address: "Hermanos Belen Street, San Pablo City, Laguna",
+    lat: 14.067356, lng: 121.32619, status: "wala", verified: "2026-11-08", note: "" },
+  { name: "Petron Plaza San Pablo", building: "",
+    address: "Maharlika Highway, San Francisco, San Pablo City, Laguna",
+    lat: 14.054003, lng: 121.335218, status: "wala", verified: "2026-11-09", note: "Pin approximate — confirm which Petron" },
+  { name: "Prosperity Food House", building: "",
+    address: "A. Bonifacio Street, San Pablo City, Laguna",
+    lat: 14.069693, lng: 121.324851, status: "meron", verified: "2026-11-10", note: "" },
+  { name: "Puregold San Pablo", building: "",
+    address: "Cipriano B. Colago Avenue, San Pablo City, Laguna",
+    lat: 14.073006, lng: 121.316189, status: "wala", verified: "2026-11-10", note: "Pin approximate — confirm which branch" },
+  { name: "Wilcon Depot San Pablo", building: "",
+    address: "Maharlika Highway, Bagong Bayan, San Pablo City, Laguna",
+    lat: 14.066503, lng: 121.317438, status: "meron", verified: "2026-11-10", note: "" },
+  { name: "Yobing San Pablo", building: "",
+    address: "Malvar Street, San Pablo City, Laguna",
+    lat: 14.070849, lng: 121.325345, status: "meron", verified: "2026-11-11", note: "Pin approximate" },
+  { name: "Liceo de San Pablo", building: "",
+    address: "Marcos Paulino Avenue, San Pablo City, Laguna",
+    lat: 14.068857, lng: 121.327224, status: "wala", verified: "2026-11-11", note: "" },
+  { name: "San Pablo Colleges", building: "",
+    address: "Hermanos Belen Street, San Pablo City, Laguna",
+    lat: 14.066812, lng: 121.327297, status: "meron", verified: "2026-11-11", note: "" },
+  { name: "Jollibee Bay-Calauan Highway", building: "",
+    address: "Bay-Calauan Highway, Laguna",
+    lat: null, lng: null, status: "meron", verified: "2026-11-11", note: "Map pin needed" },
+  { name: "McDonald's Bay-Calauan", building: "",
+    address: "Calauan, Laguna",
+    lat: 14.150011, lng: 121.312886, status: "wala", verified: "2026-11-11", note: "Pin approximate" },
+  { name: "Mami ni Tita Osang", building: "",
+    address: "147 Canossa Lane, Lakeside Park Subdivision, San Pablo City, Laguna",
+    lat: 14.077193, lng: 121.323095, status: "meron", verified: "2026-11-11", note: "" }
 ];
 
 {
@@ -59,13 +104,16 @@ const meIcon = L.divIcon({className:"", html:'<div class="me"></div>', iconSize:
 let me = null, meMarker = null, routeLine = null, selected = null, nearestId = null, picking = false;
 const routes = {};   // id -> {km, min, real}
 
-const places = LOCATIONS.map((p,i) => ({...p, id:i}));
-places.forEach(p => {
+const places = LOCATIONS.map((p,i) => ({...p, id:i, pinned: p.lat != null && p.lng != null}));
+let filter = "all";   // "all" | "meron" | "wala"
+const shown = p => filter === "all" || p.status === filter;
+places.filter(p => p.pinned).forEach(p => {
   p.marker = L.marker([p.lat,p.lng], {icon:pinIcon(p.status==="wala"?"wala":"")}).addTo(map)
     .bindPopup(() => popupHtml(p))
     .on("click", () => select(p.id, false));
 });
-if (places.length) map.fitBounds(L.latLngBounds(places.map(p=>[p.lat,p.lng])).pad(0.5), {maxZoom:16});
+const pinned = places.filter(p => p.pinned);
+if (pinned.length) map.fitBounds(L.latLngBounds(pinned.map(p=>[p.lat,p.lng])).pad(0.2), {maxZoom:16});
 
 function popupHtml(p){
   const d = me ? `<br><b style="text-transform:none">${fmtKm(haversine(me,p))}</b> away` : "";
@@ -74,9 +122,10 @@ function popupHtml(p){
 
 function render(){
   const q = $("q").value.trim().toLowerCase();
-  let rows = places.filter(p => !q || [p.name,p.building,p.address].join(" ").toLowerCase().includes(q));
-  rows.forEach(p => { p.km = me ? haversine(me,p) : null; });
-  if (me) rows.sort((a,b) => a.km-b.km);
+  places.filter(p => p.pinned).forEach(p => { if (shown(p)) { if (!map.hasLayer(p.marker)) p.marker.addTo(map); } else map.removeLayer(p.marker); });
+  let rows = places.filter(p => shown(p) && (!q || [p.name,p.building,p.address].join(" ").toLowerCase().includes(q)));
+  rows.forEach(p => { p.km = me && p.pinned ? haversine(me,p) : null; });
+  if (me) rows.sort((a,b) => (a.km ?? 1e9) - (b.km ?? 1e9));
   $("status").innerHTML = me
     ? `<b>${rows.length}</b> location${rows.length===1?"":"s"}, nearest first.`
     : `Showing <b>${rows.length}</b> location${rows.length===1?"":"s"}. Share your location to see distances.`;
@@ -88,12 +137,12 @@ function render(){
       <div class="top"><h3>${esc(p.name)}</h3><span class="badge ${p.status==="wala"?"wala":""}">${p.status==="wala"?"WALA":"MERON"}</span></div>
       <div class="addr">${p.building?esc(p.building)+", ":""}${esc(p.address)}</div>
       <div class="meta">${est}</div>
-      <div class="ver">${esc(fmtDate(p.verified))}</div>
+      <div class="ver">${esc(fmtDate(p.verified))}${p.note?` · <span class="note">${esc(p.note)}</span>`:""}</div>
       ${r ? `<div class="route-info">Walking route: <b>${fmtKm(r.km)}</b> · <b>${fmtMin(r.min)}</b>${r.real?"":" (estimated — routing service unreachable)"}</div>` : ""}
-      <div class="actions">
+      ${p.pinned ? `<div class="actions">
         <button type="button" data-route="${p.id}">Walking route</button>
         <a href="${gm}" target="_blank" rel="noopener">Open in Google Maps</a>
-      </div>
+      </div>` : ""}
     </div>`;
   }).join("") || `<p style="padding:8px 6px;color:var(--soft)">No matches.</p>`;
 }
@@ -101,6 +150,7 @@ function render(){
 function select(id, fly=true){
   selected = id;
   const p = places[id];
+  if (!p.pinned){ render(); return; }
   if (fly) map.flyTo([p.lat,p.lng], Math.max(map.getZoom(),17), {duration:.6});
   p.marker.openPopup();
   render();
@@ -150,12 +200,13 @@ async function ensureMe(){
 let pendingNearest = false;
 async function goNearest(){
   if (!(await ensureMe())){ pendingNearest = true; return; }
-  const cands = places.filter(p => p.status !== "wala");
+  const cands = places.filter(p => p.status !== "wala" && p.pinned);
   if (!cands.length) return hint("No bidet locations yet");
   const best = cands.reduce((a,b) => haversine(me,a) <= haversine(me,b) ? a : b);
   if (nearestId!=null) places[nearestId].marker.setIcon(pinIcon(places[nearestId].status==="wala"?"wala":""));
   nearestId = best.id; best.marker.setIcon(pinIcon("near"));
   $("q").value = "";
+  if (filter === "wala") setFilter("all");
   await drawRoute(best.id);
 }
 
@@ -197,6 +248,12 @@ async function drawRoute(id){
 $("nearest").addEventListener("click", goNearest);
 $("locate").addEventListener("click", async () => { if (!(await getLocation())) askPick(); else map.flyTo([me.lat,me.lng], 16); });
 $("q").addEventListener("input", render);
+function setFilter(f){
+  filter = f;
+  document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  render();
+}
+$("filters").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (b) setFilter(b.dataset.f); });
 $("list").addEventListener("click", e => {
   const rb = e.target.closest("[data-route]");
   if (rb){ e.stopPropagation(); drawRoute(+rb.dataset.route); return; }

@@ -26,6 +26,11 @@
    <input id="q" type="search" placeholder="Search building, campus, city…" aria-label="Search locations">
    <button id="locate" type="button" title="Set my location">📍 Me</button>
   </div>
+  <div id="filters" role="group" aria-label="Filter locations">
+   <button type="button" data-f="all" aria-pressed="true">All</button>
+   <button type="button" data-f="meron" aria-pressed="false">May bidet</button>
+   <button type="button" data-f="wala" aria-pressed="false">Walang bidet</button>
+  </div>
   <div id="list"></div>
  </aside>
  <div id="mapwrap"><div id="map"></div><div class="hint" id="hint"></div></div>
